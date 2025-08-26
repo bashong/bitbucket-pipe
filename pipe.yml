@@ -1,0 +1,28 @@
+version: 1
+image: ronwaldoquerol031/metadata-validator-pipe:latest
+name: Metadata Validator Pipe
+description: Validates a metadata.json and integrates with PagerDuty
+repository: https://bitbucket.org/imonline/terraform-sre-module-service-observability
+
+maintainer:
+  name: SRE Team 
+  email: SRE@ingrammicro.com
+
+variables:
+  - name: METADATA
+    type: string
+    required: true
+    description: JSON string content of the metadata file.
+
+  - name: PAGERDUTY_TOKEN
+    type: string
+    required: true
+    description: PagerDuty API token for validation.
+
+  - name: ENVIRONMENT
+    type: string
+    required: true
+    description: Deployment environment; must be 'production' or 'stage'.
+
+vendor:
+  name: SRE
